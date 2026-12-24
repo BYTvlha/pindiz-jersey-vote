@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vote for the Pindiz 2027 jersey</title>
-<meta name="description" content="13 home and away designs for HBL PSL 2027. Pick your favourite and watch the votes come in live.">
+<meta name="description" content="13 home and away designs for HBL PSL 2027. Vote for your top 3 and watch the results live.">
 <meta property="og:title" content="Vote for the Pindiz 2027 jersey">
-<meta property="og:description" content="13 home and away designs. Pick your favourite.">
+<meta property="og:description" content="13 home and away designs. Vote for your top 3.">
 <meta property="og:image" content="https://bytvlha.github.io/pindiz-jersey-vote/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FF4500">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FF4500'/%3E%3Cpath d='M11 6 3 10l2 7 4-1v11h14V16l4 1 2-7-8-4c-2 4-8 4-10 0z' fill='%230E1A3A'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0E1A3A">
+<link rel="icon" type="image/svg+xml" href="img/logo.svg">
 <link rel="preload" href="fonts/garp-sans-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Garp Sans";src:url(fonts/garp-sans-normal.woff2) format("woff2");font-display:swap}
@@ -19,8 +19,8 @@
 @font-face{font-family:Inter;src:url(fonts/inter-bold.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{color-scheme:light;--navy:#0E1A3A;--orange:#FF4500;--lime:#9BF53C;--grey:#EFEFEF;--line:#D3D5DB;--mute:#535C72;--pad:clamp(16px,3.4vw,48px)}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font:500 16px/1.45 Inter,system-ui,sans-serif;letter-spacing:-.03em;color:var(--navy);background:var(--grey);padding-bottom:env(safe-area-inset-bottom)}
+html{scroll-behavior:smooth;scroll-padding-top:0;-webkit-text-size-adjust:100%}
+body{font:500 16px/1.45 Inter,system-ui,sans-serif;letter-spacing:-.03em;color:var(--navy);background:var(--grey);padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 h1,h2,h3,.g{font-family:"Garp Sans",Inter,sans-serif;font-weight:400;letter-spacing:0;text-transform:uppercase;line-height:1}
 img{display:block;width:100%;height:auto}
 button,.btn{font:700 16px/1 Inter,system-ui,sans-serif;letter-spacing:-.03em;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
@@ -36,7 +36,7 @@ button,.btn{font:700 16px/1 Inter,system-ui,sans-serif;letter-spacing:-.03em;col
 
 .hero{display:grid;grid-template-columns:1.25fr 1fr;background:var(--orange);min-height:min(86svh,820px)}
 .say{padding:var(--pad);display:flex;flex-direction:column;justify-content:space-between;gap:48px}
-.brand{font-size:22px}
+.brand{width:clamp(84px,9vw,132px)}
 .hero h1{font-size:clamp(46px,7.6vw,124px);line-height:.92;text-wrap:balance}
 .say p{font-size:clamp(17px,1.5vw,21px);max-width:34ch;margin:22px 0 26px}
 .lead{position:relative;overflow:hidden;background:var(--navy);min-height:360px}
@@ -104,38 +104,64 @@ dialog::backdrop{background:rgba(13,27,58,.82)}
 #ask label{font-weight:600;display:grid;gap:8px}
 #ask input{font:500 18px/1.2 Inter,system-ui,sans-serif;letter-spacing:-.03em;color:var(--navy);height:54px;padding:0 14px;border:2px solid var(--navy);border-radius:0;background:#fff;width:100%}
 #ask p{color:var(--mute)}#ask #askErr{color:#B52A00;font-weight:600}#ask #askErr:empty{display:none}
-#msg{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--lime);color:var(--navy);font-weight:600;padding:16px 22px;width:max-content;max-width:calc(100vw - 32px);z-index:9;border:0;margin:0;inset-inline-end:auto;top:auto}
+.lock{overflow:hidden}
+#intro{position:fixed;inset:0;z-index:20;cursor:pointer;animation:gone .01s 2.75s forwards}
+#intro i{position:absolute;inset:0;animation:wipe .75s cubic-bezier(.7,0,.25,1) forwards}
+#intro .w1{background:var(--navy);display:grid;place-items:center;animation-delay:1.75s}
+#intro .w2{background:#A5D71C;animation-delay:1.84s}
+#intro .w3{background:var(--orange);animation-delay:1.95s}
+.mark{width:min(62vw,46svh,440px);height:auto;overflow:visible;animation:fly .6s cubic-bezier(.6,0,.9,.4) 1.6s forwards}
+.mark .ls{transform-origin:50% 45%;animation:land .55s cubic-bezier(.2,1.25,.35,1) .1s backwards}
+.mark .lb{animation:slide .5s cubic-bezier(.15,.9,.25,1) .5s backwards}
+@keyframes land{from{transform:translate(260px,-420px) scale(1.5);opacity:0}}
+@keyframes slide{from{transform:translate(-900px,143px);opacity:0}}
+@keyframes fly{30%{transform:translate(-3%,5%)}to{transform:translate(110vw,-70vh)}}
+@keyframes wipe{from{clip-path:polygon(0 0,100% 0,100% 100%,-60% 100%)}to{clip-path:polygon(160% 0,100% 0,100% 100%,100% 100%)}}
+@keyframes gone{to{visibility:hidden}}
+@keyframes fade{to{opacity:0}}
+@media(prefers-reduced-motion:reduce){#intro{animation:fade .3s 1.2s forwards}#intro *{animation:none!important}}
+#tray{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--navy);color:#fff;display:flex;align-items:center;gap:16px;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));border-top:3px solid var(--orange)}
+.slots{display:flex;gap:6px}.slots div{width:44px;height:48px;background:#1B2A50;display:grid;place-items:center;font-size:17px;color:#B9C1D6}
+.slots img{width:100%;height:100%;object-fit:cover}
+#left{font-weight:600;flex:1;line-height:1.25}#tray .btn{min-height:48px;padding:0 18px}
+#msg{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--lime);color:var(--navy);font-weight:600;padding:16px 22px;width:max-content;max-width:calc(100vw - 32px);z-index:9;border:0;margin:0;inset-inline-end:auto;top:auto}
 #msg.err{background:#fff;box-shadow:0 0 0 3px var(--orange)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 @media(max-width:1080px){.cols{grid-template-columns:minmax(0,1fr)}.feed ul{max-height:420px}.grid{grid-template-columns:1fr 1fr}.share{grid-column:auto}}
 @media(max-width:720px){
- .hero{grid-template-columns:1fr;min-height:0}.say{gap:40px}.hero .btn{width:100%}
- .lead{min-height:0;aspect-ratio:1/1.02}
+ .hero{grid-template-columns:1fr;min-height:0}.say{gap:26px}.hero .btn{width:100%}
+ .lead{min-height:0;aspect-ratio:1/.86}.lead div{padding:12px 16px}.say{padding-top:20px;padding-bottom:22px}.say p{margin:14px 0 18px}main{padding-top:36px}.top{gap:10px;margin-bottom:18px}
  .grid{grid-template-columns:1fr;gap:16px}
  .cols ol li{grid-template-columns:48px 1fr auto;gap:4px 14px}.cols ol .th{width:48px;grid-row:span 2}
  .bar{grid-column:2/4;height:12px}
  .shots{grid-template-columns:1fr 1fr}.shots figure:last-child{grid-column:1/3}.shots figure:last-child img{aspect-ratio:1/1.1}
  .dh{padding:6px 4px 6px 16px}.dh h2{font-size:21px;white-space:nowrap}.dh>div{display:flex}.dh button{padding:0 9px;font-size:15px}.df{padding:12px 16px}.df .btn{min-width:0;flex:1}
 }
+@media(max-width:720px){#tray{gap:12px;padding-left:12px;padding-right:12px}#tray .btn{padding:0 14px;font-size:15px}#left{font-size:15px}.info{padding:14px}.shots figure:last-child img{aspect-ratio:1/.95}}
+@media(max-width:360px){.slots div{width:36px;height:42px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><i class="w3"></i><i class="w2"></i><i class="w1"><svg class="mark" viewBox="0 0 668.75 712.56"><g class="ls"><path fill="#A5D71C" d="M 269.8 268.2 L 128.9 114.2 L 365.8 76.7 L 404.3 0 L 537.8 121.4 L 668.4 100.7 L 515.3 371 L 402.9 386.8 L 47.2 712.1 L 269.8 268.2"/></g><g class="lb"><path fill="#A5D71C" d="M 0.1 335.2 L 47.3 251.9 L 139.2 237.4 L 147.7 236 L 205.5 226.9 L 213.6 225.6 L 250.7 219.7 L 404.9 195.3 L 417.8 193.2 L 527.1 175.9 L 458.3 297.2 L 361.7 312.5 L 361.7 312.5 L 295.4 323 L 282.9 325 L 232.8 332.9 L 232.8 333 L 228.4 333.6 L 204.3 337.5 L 195.5 338.9 L 135.3 348.4 L 129.5 349.3 L 70.2 358.7 L 26 436.6 L 0.1 335.2"/></g><g class="ls"><path fill="#181C1F" d="M 287.1 265.8 L 157.6 124.3 L 375.3 89.8 L 408.6 23.4 L 533.2 136.7 L 641.2 119.6 L 506.2 357.7 L 396.4 373.2 L 90.9 652.6 L 287.1 265.8"/><path fill="#EF381F" d="M 529.5 149.2 L 412.2 42.5 L 383.1 100.4 L 181 132.4 L 301.2 263.8 L 134 597.3 L 391.2 362.1 L 498.9 346.9 L 619 135 L 529.5 149.2"/></g><g class="lb"><path fill="#181C1F" d="M 15.5 337.3 L 56.4 265.1 L 153 249.8 L 153 249.7 L 218.9 239.3 L 218.9 239.3 L 252.9 233.9 L 370.5 215.3 L 383.1 213.3 L 499.8 194.8 L 449.2 284.1 L 352.9 299.4 L 352.9 299.4 L 326.4 303.6 L 318 304.9 L 302.7 307.3 L 223.3 319.9 L 223.3 319.9 L 190.4 325.1 L 190.4 325.1 L 157.4 330.3 L 157.4 330.3 L 124.3 335.5 L 124.3 335.6 L 61.1 345.6 L 31.1 398.5 L 15.5 337.3"/><path fill="#FFFFFF" d="M 160.5 260.7 L 185.2 256.8 L 149.7 319.4 L 125.1 323.3 L 160.5 260.7"/><path fill="#FFFFFF" d="M 355.9 229.8 L 380.6 225.9 L 345.1 288.4 L 320.4 292.3 L 355.9 229.8"/><path fill="#FFFFFF" d="M 193.5 255.5 L 218.7 251.5 L 222.1 258 L 226.4 250.3 L 251.1 246.4 L 215.6 308.9 L 191 312.8 L 208 282.8 L 204.4 275.9 L 182.7 314.2 L 158 318.1 L 193.5 255.5"/><path fill="#FFFFFF" d="M 73.1 299.6 L 67.6 309.3 L 106.4 303.2 L 111.9 293.4 Z M 28.3 339 L 64 276 L 152.2 262 L 116.7 324.6 L 53.5 334.6 L 35.3 366.6 L 28.3 339"/><path fill="#FFFFFF" d="M 268.5 268.6 L 263 278.4 L 301.8 272.2 L 307.3 262.5 Z M 259.4 245.1 L 347.6 231.1 L 319.1 281.4 L 297.3 296 L 224 307.6 L 259.4 245.1"/><path fill="#FFFFFF" d="M 477.1 210.6 L 388.9 224.6 L 373.7 251.4 L 420.1 244.1 L 368.7 260.2 L 353.4 287.1 L 441.6 273.2 L 456.9 246.3 L 410.5 253.6 L 461.8 237.5 L 477.1 210.6"/></g></svg></i></div>
+<script>(()=>{const i=document.getElementById("intro"),h=document.documentElement;if(location.hash){i.remove();return}
+h.classList.add("lock");const end=()=>{i.remove();h.classList.remove("lock")};i.addEventListener("click",end);
+i.addEventListener("animationend",e=>{if(e.target===i)end()});setTimeout(end,4000)})()</script>
 <header class="hero">
   <div class="say">
-    <div class="g brand">Pindiz</div>
+    <img class="brand" src="img/logo.svg" width="669" height="713" alt="Pindiz">
     <div>
       <h1>Pick our 2027 jersey</h1>
-      <p>13 designs for HBL PSL 2027, each with a home and an away shirt. Vote for the pair you want to see on the field.</p>
-      <a class="btn" href="#vote">See all 13 jerseys</a>
+      <p>13 designs for HBL PSL 2027, each with a home and an away shirt. Vote for the 3 you most want to see on the field.</p>
+      <a class="btn" href="#vote">Start voting</a>
     </div>
   </div>
   <div class="lead"><img id="leadImg" src="img/v07-field.webp" alt="Two players wearing the home and away shirts"><div><span id="leadLbl">On the field</span><div id="leadName" class="g" style="position:static;padding:0">Version 07</div></div></div>
 </header>
 
 <main id="vote">
-  <div class="top"><h2>Choose your jersey</h2><div class="live"><i></i><span>Loading votes</span></div></div>
+  <div class="top"><h2>Vote for your top 3</h2><div class="live"><i></i><span>Loading votes</span></div></div>
   <div class="grid" id="grid"></div>
 </main>
 
@@ -143,7 +169,7 @@ dialog::backdrop{background:rgba(13,27,58,.82)}
   <div class="top"><h2>Live results</h2><div class="live"><i></i><span>Loading votes</span></div></div>
   <div class="cols"><ol id="board"></ol>
     <div class="feed"><h3>Latest votes</h3><ul id="feed" tabindex="0" aria-label="Latest votes"></ul></div></div>
-  <p class="note">One vote per device, and votes are final. We save the name you enter, your pick, the time and a random device ID. Names and picks are shown on this page.</p>
+  <p class="note">3 votes per device, each for a different jersey. Votes are final. We save the name you enter, your picks, the time and a random device ID. Names and picks are shown on this page.</p>
 </section>
 
 <dialog id="dlg" aria-labelledby="dT">
@@ -152,13 +178,14 @@ dialog::backdrop{background:rgba(13,27,58,.82)}
   <div class="df"><span class="num" id="dN"></span><button class="btn" id="dV"></button></div>
 </dialog>
 <dialog id="ask" aria-labelledby="askT">
-  <div class="dh"><h2 id="askT"></h2><button id="askX">Close</button></div>
+  <div class="dh"><h2 id="askT" tabindex="-1" style="outline:0"></h2><button id="askX">Close</button></div>
   <form id="askF" novalidate><div class="pv"><img id="askH" alt="Home shirt"><img id="askA" alt="Away shirt"></div>
-    <label>Your name<input id="who" maxlength="30" autocomplete="name" enterkeyhint="done" required></label>
-    <p>Your name and pick will be shown publicly. You can vote once, and you can't change it later.</p>
+    <label><span id="whoL">Your name</span><input id="who" maxlength="30" autocomplete="name" enterkeyhint="done" required></label>
+    <p id="askP"></p>
     <p id="askErr" role="alert"></p>
     <button class="btn or" id="askGo"></button></form>
 </dialog>
+<div id="tray"><div class="slots"></div><span id="left"></span><a class="btn or" href="#results">See results</a></div>
 <div id="msg" role="status" popover="manual"></div>
 
 <script src="config.js"></script>
@@ -168,7 +195,7 @@ const pad=n=>String(n).padStart(2,"0"), name=n=>"Version "+pad(n), src=(n,k)=>`i
 const ls={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 const uuid=()=>{const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;const h=[...b].map(x=>x.toString(16).padStart(2,"0")).join("");return h.replace(/^(.{8})(.{4})(.{4})(.{4})/,"$1-$2-$3-$4-")};
 let me=ls.get("pindiz-voter"); if(!me){me=uuid();ls.set("pindiz-voter",me)}
-let mine=+ls.get("pindiz-vote")||0, pick=0, latest=[], votes=null, busy=0, open=1, online=false, seq=0;
+const MAX=3; let picks=(ls.get("pindiz-picks")||"").split(",").map(Number).filter(n=>n>0&&n<=N).slice(0,MAX), who=ls.get("pindiz-name")||"", pick=0, latest=[], votes=null, busy=0, open=1, online=false, seq=0;
 const ready=!!(window.POLL&&POLL.url&&POLL.key);
 
 const grid=$("#grid"), board=$("#board");
@@ -184,20 +211,21 @@ grid.insertAdjacentHTML("beforeend",`<div class="share dark"><h2>Get your friend
 
 const total=()=>votes?Object.values(votes).reduce((a,b)=>a+b,0):0, of=n=>votes&&votes[n]||0;
 const pct=n=>total()?Math.round(of(n)/total()*100):0, fmt=x=>x.toLocaleString("en")+(x===1?" vote":" votes");
+const has=n=>picks.includes(n), full=()=>picks.length>=MAX, leftTxt=()=>{const l=MAX-picks.length;return l?`${l} vote${l>1?"s":""} left`:"All 3 votes used"};
 function label(b,n){
-  b.disabled=!ready||busy>0||mine>0; b.classList.toggle("on",mine===n&&!busy);
-  b.textContent=!ready?"Voting opens soon":busy===n?"Saving your vote":mine===n?"You voted for this":mine?"You have voted":"Vote for "+name(n);
-  b.setAttribute("aria-pressed",mine===n);
+  b.disabled=!ready||busy>0||has(n)||full(); b.classList.toggle("on",has(n));
+  b.textContent=!ready?"Voting opens soon":busy===n?"Saving your vote":has(n)?"You voted for this":full()?"No votes left":"Vote for "+name(n);
 }
+function tray(){$(".slots").innerHTML=[0,1,2].map(i=>picks[i]?`<div><img src="${src(picks[i],"home")}" alt="${name(picks[i])}"></div>`:`<div class="g" aria-hidden="true">${i+1}</div>`).join("");$("#left").textContent=ready?leftTxt():"Voting opens soon"}
 function draw(){
   const t=total(), order=[...Array(N)].map((_,i)=>i+1).sort((a,b)=>of(b)-of(a)||a-b), top=of(order[0])||1;
-  $$(".card").forEach(c=>{const n=+c.dataset.n;c.classList.toggle("mine",mine===n);c.querySelector(".num").textContent=votes?fmt(of(n)):"";label(c.querySelector(".btn"),n)});
+  $$(".card").forEach(c=>{const n=+c.dataset.n;c.classList.toggle("mine",has(n));c.querySelector(".num").textContent=votes?fmt(of(n)):"";label(c.querySelector(".btn"),n)});
   const rows=$$("#board li"), was=rows.map(r=>+r.dataset.n);
-  rows.forEach(r=>{const n=+r.dataset.n;r.classList.toggle("mine",mine===n);r.querySelector(".num").textContent=votes?`${pct(n)}%, ${fmt(of(n))}`:"";r.querySelector("b").style.transform=`scaleX(${votes?of(n)/top:0})`});
+  rows.forEach(r=>{const n=+r.dataset.n;r.classList.toggle("mine",has(n));r.querySelector(".num").textContent=votes?`${pct(n)}%, ${fmt(of(n))}`:"";r.querySelector("b").style.transform=`scaleX(${votes?of(n)/top:0})`});
   if(was.join()!==order.join()) order.forEach(n=>board.append(rows.find(r=>+r.dataset.n===n)));
   $$(".live").forEach(l=>{l.classList.toggle("ok",online);l.lastChild.textContent=!ready?"Voting opens soon":online?`${fmt(t)}, updating live`:votes?"Reconnecting":"Loading votes"});
   if(t){const n=order[0], tie=of(order[1])===of(n);$("#leadLbl").textContent=tie?"Tied for the lead":"Leading now";if($("#leadName").textContent!==name(n)){$("#leadName").textContent=name(n);$("#leadImg").src=src(n,"field")}}
-  feed();if($("#dlg").open) fill();
+  feed();tray();if($("#dlg").open) fill();
 }
 function fill(){ $("#dT").textContent=name(open);$("#dN").textContent=votes?fmt(of(open)):"";label($("#dV"),open);
   for(const [id,k,t] of [["dH","home","home shirt"],["dA","away","away shirt"],["dF","field","worn on the field"]]){const i=$("#"+id),s=src(open,k);if(i.getAttribute("src")!==s){i.src=s;i.alt=`${name(open)} ${t}`}} }
@@ -214,14 +242,17 @@ function take(r){votes=r.totals;latest=r.latest}
 const ago=t=>{const m=Math.floor((Date.now()-new Date(t))/6e4);return m<1?"Just now":m<60?m+" min ago":m<1440?Math.floor(m/60)+" hr ago":new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short"})};
 function feed(){const f=$("#feed");f.replaceChildren(...latest.map(v=>{const li=document.createElement("li"),d=document.createElement("div"),b=document.createElement("b"),s=document.createElement("span"),w=document.createElement("span");b.textContent=v.name;s.textContent=name(v.jersey);w.textContent=ago(v.at);d.append(b,s);li.append(d,w);return li}));
   if(!latest.length){const li=document.createElement("li");li.textContent=ready?"No votes yet. Be the first.":"Names appear here once voting opens.";f.append(li)}}
-function vote(n){ if(!ready||busy||mine) return; pick=n;$("#dlg").close();$("#askT").textContent=name(n);$("#askH").src=src(n,"home");$("#askA").src=src(n,"away");$("#askErr").textContent="";label($("#askGo"),n);$("#ask").showModal();$("#who").focus() }
+function vote(n){ if(!ready||busy||has(n)||full()) return; pick=n;$("#dlg").close();$("#askT").textContent=name(n);$("#askH").src=src(n,"home");$("#askA").src=src(n,"away");$("#askErr").textContent="";
+  $("#who").value=who;$("#who").readOnly=!!who;$("#whoL").textContent=who?"Voting as":"Your name";
+  $("#askP").textContent=(picks.length<MAX-1?`This uses 1 of your ${MAX-picks.length} votes.`:"This is your last vote.")+" You can't change it later. "+(who?"":"Your name and picks are shown publicly.");
+  label($("#askGo"),n);$("#ask").showModal();if(!who&&matchMedia("(pointer:fine)").matches)$("#who").focus();else $("#askT").focus() }
 $("#askX").onclick=()=>$("#ask").close();
-$("#askF").onsubmit=async e=>{e.preventDefault(); if(busy||mine) return;
-  const who=$("#who").value.trim().replace(/\s+/g," "), n=pick;
-  if([...who].length<2){$("#askErr").textContent="Enter your name to vote.";$("#who").focus();return}
+$("#askF").onsubmit=async e=>{e.preventDefault(); if(busy||full()) return;
+  const nm=$("#who").value.trim().replace(/\s+/g," "), n=pick;
+  if([...nm].length<2){$("#askErr").textContent="Enter your name to vote.";$("#who").focus();return}
   busy=n;++seq;$("#askErr").textContent="";label($("#askGo"),n);draw();
-  try{const r=await rpc("cast_vote",{p_voter:me,p_name:who,p_jersey:n});take(r.results);mine=r.jersey;online=true;ls.set("pindiz-vote",mine);busy=0;$("#ask").close();
-    say(r.saved?`Thanks, ${who}. You voted for ${name(mine)}`:`This device already voted for ${name(mine)}`)}
+  try{const r=await rpc("cast_vote",{p_voter:me,p_name:nm,p_jersey:n});take(r.results);picks=r.picks;who=r.name;online=true;ls.set("pindiz-picks",picks.join());ls.set("pindiz-name",who);busy=0;$("#ask").close();
+    say(r.saved?`You voted for ${name(n)}. ${leftTxt()}`:has(n)?`This device already voted for ${name(n)}. ${leftTxt()}`:"This device has used all 3 votes")}
   catch{busy=0;$("#askErr").textContent="Your vote was not saved. Check your connection and try again."}
   label($("#askGo"),n);draw();
 };
