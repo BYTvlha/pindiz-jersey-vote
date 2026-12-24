@@ -188,7 +188,7 @@ i.addEventListener("animationend",e=>{if(e.target===i)end()});setTimeout(end,400
 <div id="tray"><div class="slots"></div><span id="left"></span><a class="btn or" href="#results">See results</a></div>
 <div id="msg" role="status" popover="manual"></div>
 
-<script src="config.js"></script>
+<script src="config.js?v=2"></script>
 <script>
 const N=13, $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const pad=n=>String(n).padStart(2,"0"), name=n=>"Version "+pad(n), src=(n,k)=>`img/v${pad(n)}-${k}.webp`;
