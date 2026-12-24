@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vote for the Pindiz 2027 jersey</title>
+<meta name="description" content="13 home and away designs for HBL PSL 2027. Pick your favourite and watch the votes come in live.">
+<meta property="og:title" content="Vote for the Pindiz 2027 jersey">
+<meta property="og:description" content="13 home and away designs. Pick your favourite.">
+<meta property="og:image" content="https://bytvlha.github.io/pindiz-jersey-vote/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FF4500">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FF4500'/%3E%3Cpath d='M11 6 3 10l2 7 4-1v11h14V16l4 1 2-7-8-4c-2 4-8 4-10 0z' fill='%230E1A3A'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/garp-sans-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Garp Sans";src:url(fonts/garp-sans-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-semibold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light;--navy:#0E1A3A;--orange:#FF4500;--lime:#9BF53C;--grey:#EFEFEF;--line:#D3D5DB;--mute:#535C72;--pad:clamp(16px,3.4vw,48px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:500 16px/1.45 Inter,system-ui,sans-serif;letter-spacing:-.03em;color:var(--navy);background:var(--grey);padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3,.g{font-family:"Garp Sans",Inter,sans-serif;font-weight:400;letter-spacing:0;text-transform:uppercase;line-height:1}
+img{display:block;width:100%;height:auto}
+button,.btn{font:700 16px/1 Inter,system-ui,sans-serif;letter-spacing:-.03em;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.dark :focus-visible{outline-color:var(--lime)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;background:var(--navy);color:#fff;text-decoration:none;text-align:center}
+.btn:hover{background:#1B2E5C}
+.btn[disabled]{background:var(--line);color:var(--mute);cursor:default}
+.btn.on{background:var(--lime);color:var(--navy)}
+.btn.or{background:var(--orange);color:var(--navy)}
+.btn.or:hover{background:#FF6A2E}
+
+.hero{display:grid;grid-template-columns:1.25fr 1fr;background:var(--orange);min-height:min(86svh,820px)}
+.say{padding:var(--pad);display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+.brand{font-size:22px}
+.hero h1{font-size:clamp(46px,7.6vw,124px);line-height:.92;text-wrap:balance}
+.say p{font-size:clamp(17px,1.5vw,21px);max-width:34ch;margin:22px 0 26px}
+.lead{position:relative;overflow:hidden;background:var(--navy);min-height:360px}
+.lead img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 12%}
+.lead div{position:absolute;left:0;bottom:0;background:var(--navy);color:#fff;padding:18px 22px}
+.lead .g{font-size:26px;margin-top:4px}
+
+main{padding:clamp(48px,7vw,96px) var(--pad)}
+.top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+h2{font-size:clamp(32px,4.4vw,60px)}
+.live{display:flex;align-items:center;gap:9px;font-weight:600;font-variant-numeric:tabular-nums}
+.live i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.live.ok i{background:#1FA34A}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,24px)}
+.card{background:#fff;display:flex;flex-direction:column}
+.card.mine{box-shadow:0 0 0 4px var(--orange)}
+.pair{display:grid;grid-template-columns:1fr 1fr;padding:0;width:100%;position:relative;background:#E9E9E9}
+.pair img{aspect-ratio:1319/1495;object-fit:cover}
+.pair span{position:absolute;right:0;top:0;background:#fff;padding:10px;line-height:0}
+.pair:hover span{background:var(--navy);color:#fff}
+.info{padding:18px;display:grid;gap:14px;flex:1}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.row h3{font-size:25px}
+.num{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.info .btn{width:100%}
+.share{grid-column:span 2;background:var(--navy);color:#fff;padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;justify-content:space-between;align-items:start;gap:28px}
+.share h2{font-size:clamp(30px,3.6vw,52px);max-width:12em}
+
+.stand{background:var(--navy);color:#fff;padding:clamp(48px,7vw,96px) var(--pad)}
+.stand .live i{background:#5B6787}.stand .live.ok i{background:var(--lime)}
+ol{list-style:none;padding:0}
+ol li{display:grid;grid-template-columns:64px 150px 1fr 132px;gap:20px;align-items:center;padding:9px 0;border-top:1px solid #2B3A60}
+ol .th{width:64px;aspect-ratio:1/1;object-fit:cover}
+ol .g{font-size:19px}
+.bar{height:22px;background:#1B2A50}
+.bar b{display:block;height:100%;width:100%;background:var(--orange);transform-origin:0 50%;transform:scaleX(0);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+li.mine .bar b{background:var(--lime)}
+ol .num{text-align:right}
+.note{color:#B9C1D6;margin-top:24px;max-width:62ch}
+
+dialog{border:0;padding:0;margin:auto;width:min(1180px,100vw - 24px);max-height:calc(100dvh - 24px);background:#fff;color:var(--navy);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(13,27,58,.82)}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 12px 20px;position:sticky;top:0;background:#fff;z-index:1}
+.dh h2{font-size:28px}
+.dh button{min-width:48px;min-height:48px;padding:0 14px}
+.dh button:hover{background:var(--grey)}
+.shots{display:grid;grid-template-columns:1fr 1fr .85fr;gap:4px;background:#fff}
+.shots figure{position:relative;background:#E9E9E9}
+.shots img{height:100%;aspect-ratio:1319/1495;object-fit:cover}
+.shots figure:last-child img{object-position:50% 10%}
+.shots figcaption{position:absolute;left:0;bottom:0;background:#fff;padding:7px 12px;font-weight:600;font-size:14px}
+.df{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px;position:sticky;bottom:0;background:#fff}
+.df .btn{min-width:240px}
+
+#msg{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--lime);color:var(--navy);font-weight:600;padding:16px 22px;width:max-content;max-width:calc(100vw - 32px);z-index:9;border:0;margin:0;inset-inline-end:auto;top:auto}
+#msg.err{background:#fff;box-shadow:0 0 0 3px var(--orange)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+@media(max-width:1080px){.grid{grid-template-columns:1fr 1fr}.share{grid-column:auto}}
+@media(max-width:720px){
+ .hero{grid-template-columns:1fr;min-height:0}.say{gap:40px}.hero .btn{width:100%}
+ .lead{min-height:0;aspect-ratio:1/1.02}
+ .grid{grid-template-columns:1fr;gap:16px}
+ ol li{grid-template-columns:48px 1fr auto;gap:4px 14px}ol .th{width:48px;grid-row:span 2}
+ .bar{grid-column:2/4;height:12px}
+ .shots{grid-template-columns:1fr 1fr}.shots figure:last-child{grid-column:1/3}.shots figure:last-child img{aspect-ratio:1/1.1}
+ .dh{padding:6px 4px 6px 16px}.dh h2{font-size:21px;white-space:nowrap}.dh>div{display:flex}.dh button{padding:0 9px;font-size:15px}.df{padding:12px 16px}.df .btn{min-width:0;flex:1}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="say">
+    <div class="g brand">Pindiz</div>
+    <div>
+      <h1>Pick our 2027 jersey</h1>
+      <p>13 designs for HBL PSL 2027, each with a home and an away shirt. Vote for the pair you want to see on the field.</p>
+      <a class="btn" href="#vote">See all 13 jerseys</a>
+    </div>
+  </div>
+  <div class="lead"><img id="leadImg" src="img/v07-field.webp" alt="Two players wearing the home and away shirts"><div><span id="leadLbl">On the field</span><div id="leadName" class="g" style="position:static;padding:0">Version 07</div></div></div>
+</header>
+
+<main id="vote">
+  <div class="top"><h2>Choose your jersey</h2><div class="live"><i></i><span>Loading votes</span></div></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<section class="stand dark" id="results">
+  <div class="top"><h2>Live results</h2><div class="live"><i></i><span>Loading votes</span></div></div>
+  <ol id="board"></ol>
+  <p class="note">One vote per browser. Vote again any time to change your pick. We save your choice, the time and a random ID, and no name or email.</p>
+</section>
+
+<dialog id="dlg" aria-labelledby="dT">
+  <div class="dh"><h2 id="dT"></h2><div><button id="prev">Previous</button><button id="next">Next</button><button id="shut">Close</button></div></div>
+  <div class="shots"><figure><img id="dH" alt=""><figcaption>Home</figcaption></figure><figure><img id="dA" alt=""><figcaption>Away</figcaption></figure><figure><img id="dF" alt=""><figcaption>On the field</figcaption></figure></div>
+  <div class="df"><span class="num" id="dN"></span><button class="btn" id="dV"></button></div>
+</dialog>
+<div id="msg" role="status" popover="manual"></div>
+
+<script src="config.js"></script>
+<script>
+const N=13, $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const pad=n=>String(n).padStart(2,"0"), name=n=>"Version "+pad(n), src=(n,k)=>`img/v${pad(n)}-${k}.webp`;
+const ls={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+const uuid=()=>{const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;const h=[...b].map(x=>x.toString(16).padStart(2,"0")).join("");return h.replace(/^(.{8})(.{4})(.{4})(.{4})/,"$1-$2-$3-$4-")};
+let me=ls.get("pindiz-voter"); if(!me){me=uuid();ls.set("pindiz-voter",me)}
+let mine=+ls.get("pindiz-vote")||0, votes=null, busy=0, open=1, online=false, seq=0;
+const ready=!!(window.POLL&&POLL.url&&POLL.key);
+
+const grid=$("#grid"), board=$("#board");
+for(let n=1;n<=N;n++){
+  const lazy=n>3?'loading="lazy"':'';
+  grid.insertAdjacentHTML("beforeend",`<article class="card" data-n="${n}">
+    <button class="pair" data-open="${n}" aria-label="View ${name(n)} larger"><img src="${src(n,"home")}" ${lazy} width="900" height="1020" alt="${name(n)} home shirt"><img src="${src(n,"away")}" ${lazy} width="900" height="1020" alt="${name(n)} away shirt"><span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 2h4v4M14 2 9 7M6 14H2v-4M2 14l5-5"/></svg></span></button>
+    <div class="info"><div class="row"><h3>${name(n)}</h3><span class="num"></span></div><button class="btn" data-vote="${n}"></button></div></article>`);
+  board.insertAdjacentHTML("beforeend",`<li data-n="${n}"><img class="th" loading="lazy" src="${src(n,"home")}" alt=""><span class="g">${name(n)}</span><span class="num"></span><div class="bar"><b></b></div></li>`);
+}
+if(matchMedia("(min-width:721px)").matches) $$("#board li").forEach(li=>li.insertBefore(li.querySelector(".bar"),li.querySelector(".num")));
+grid.insertAdjacentHTML("beforeend",`<div class="share dark"><h2>Get your friends to vote</h2><button class="btn or" id="share">Share this vote</button></div>`);
+
+const total=()=>votes?Object.values(votes).reduce((a,b)=>a+b,0):0, of=n=>votes&&votes[n]||0;
+const pct=n=>total()?Math.round(of(n)/total()*100):0, fmt=x=>x.toLocaleString("en")+(x===1?" vote":" votes");
+function label(b,n){
+  b.disabled=!ready||busy>0; b.classList.toggle("on",mine===n&&!busy);
+  b.textContent=!ready?"Voting opens soon":busy===n?"Saving your vote":mine===n?"Your vote":mine?"Change vote to this":"Vote for "+name(n);
+  b.setAttribute("aria-pressed",mine===n);
+}
+function draw(){
+  const t=total(), order=[...Array(N)].map((_,i)=>i+1).sort((a,b)=>of(b)-of(a)||a-b), top=of(order[0])||1;
+  $$(".card").forEach(c=>{const n=+c.dataset.n;c.classList.toggle("mine",mine===n);c.querySelector(".num").textContent=votes?fmt(of(n)):"";label(c.querySelector(".btn"),n)});
+  const rows=$$("#board li"), was=rows.map(r=>+r.dataset.n);
+  rows.forEach(r=>{const n=+r.dataset.n;r.classList.toggle("mine",mine===n);r.querySelector(".num").textContent=votes?`${pct(n)}%, ${fmt(of(n))}`:"";r.querySelector("b").style.transform=`scaleX(${votes?of(n)/top:0})`});
+  if(was.join()!==order.join()) order.forEach(n=>board.append(rows.find(r=>+r.dataset.n===n)));
+  $$(".live").forEach(l=>{l.classList.toggle("ok",online);l.lastChild.textContent=!ready?"Voting opens soon":online?`${fmt(t)}, updating live`:votes?"Reconnecting":"Loading votes"});
+  if(t){const n=order[0], tie=of(order[1])===of(n);$("#leadLbl").textContent=tie?"Tied for the lead":"Leading now";if($("#leadName").textContent!==name(n)){$("#leadName").textContent=name(n);$("#leadImg").src=src(n,"field")}}
+  if($("#dlg").open) fill();
+}
+function fill(){ $("#dT").textContent=name(open);$("#dN").textContent=votes?fmt(of(open)):"";label($("#dV"),open);
+  for(const [id,k,t] of [["dH","home","home shirt"],["dA","away","away shirt"],["dF","field","worn on the field"]]){const i=$("#"+id),s=src(open,k);if(i.getAttribute("src")!==s){i.src=s;i.alt=`${name(open)} ${t}`}} }
+let timer; function say(text,err){const m=$("#msg");m.textContent=text;m.className=err?"err":"";
+  if(m.showPopover){try{m.hidePopover()}catch{}m.showPopover()}clearTimeout(timer);timer=setTimeout(()=>{m.hidePopover?m.hidePopover():m.textContent=""},err?7000:4000)}
+
+async function rpc(fn,body){
+  const r=await fetch(`${POLL.url}/rest/v1/rpc/${fn}`,{method:"POST",headers:{apikey:POLL.key,"Content-Type":"application/json"},body:JSON.stringify(body||{}),signal:AbortSignal.timeout?AbortSignal.timeout(12000):undefined});
+  if(!r.ok) throw new Error("HTTP "+r.status); return r.json();
+}
+async function pull(){ if(!ready||document.hidden||busy) return; const s=++seq;
+  try{const v=await rpc("get_results");if(s!==seq)return;votes=v;online=true}catch{if(s!==seq)return;online=false} draw() }
+async function vote(n){
+  if(!ready||busy||mine===n) return; const changed=mine>0; busy=n;++seq;draw();
+  try{votes=await rpc("cast_vote",{p_voter:me,p_jersey:n});mine=n;online=true;ls.set("pindiz-vote",n);say(changed?`Vote changed to ${name(n)}`:`You voted for ${name(n)}`)}
+  catch{say("Your vote was not saved. Check your connection and try again.",true)}
+  busy=0;draw();
+}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.vote) vote(+b.dataset.vote);
+  if(b.dataset.open){open=+b.dataset.open;fill();$("#dlg").showModal();$("#dlg").scrollTop=0}});
+const go=d=>{open=(open-1+d+N)%N+1;fill()};
+$("#prev").onclick=()=>go(-1);$("#next").onclick=()=>go(1);$("#shut").onclick=()=>$("#dlg").close();$("#dV").onclick=()=>vote(open);
+$("#dlg").addEventListener("click",e=>{if(e.target===$("#dlg"))$("#dlg").close()});
+$("#dlg").addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)});
+$("#share").onclick=async()=>{const url=location.href.split("#")[0];
+  if(navigator.share&&matchMedia("(pointer:coarse)").matches){try{await navigator.share({title:document.title,url})}catch{}return}
+  try{await navigator.clipboard.writeText(url);say("Link copied")}catch{say("Copy the link from the address bar",true)}};
+document.addEventListener("visibilitychange",()=>pull());
+draw();pull();setInterval(pull,5000);
+</script>
+</body>
+</html>
