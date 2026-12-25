@@ -3,7 +3,7 @@ create table public.votes (
   id bigint generated always as identity primary key,
   voter uuid not null,                                -- random id kept on the voter's device
   name text not null check (char_length(name) between 2 and 30),
-  jersey smallint not null check (jersey between 1 and 13),
+  jersey smallint not null check (jersey between 1 and 14),
   created_at timestamptz not null default now(),
   unique (voter, jersey)                              -- never the same jersey twice
 );
@@ -34,7 +34,7 @@ declare
 begin
   if p_voter is null or char_length(v_name) not between 2 and 30
      or coalesce(cardinality(p_jerseys), 0) not between 1 and 3
-     or exists (select 1 from unnest(p_jerseys) j where j is null or j not between 1 and 13)
+     or exists (select 1 from unnest(p_jerseys) j where j is null or j not between 1 and 14)
      or (select count(distinct j) from unnest(p_jerseys) j) <> cardinality(p_jerseys) then
     raise exception 'Invalid vote';
   end if;

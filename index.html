@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vote for the Pindiz 2027 jersey</title>
-<meta name="description" content="13 home and away designs for HBL PSL 2027. Vote for your top 3 and watch the results live.">
+<meta name="description" content="14 home and away designs for HBL PSL 2027. Vote for your top 3 and watch the results live.">
 <meta property="og:title" content="Vote for the Pindiz 2027 jersey">
-<meta property="og:description" content="13 home and away designs. Vote for your top 3.">
+<meta property="og:description" content="14 home and away designs. Vote for your top 3.">
 <meta property="og:image" content="https://bytvlha.github.io/pindiz-jersey-vote/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E1A3A">
@@ -62,8 +62,8 @@ h2{font-size:clamp(32px,4.4vw,60px)}
 .row h3{font-size:25px}
 .num{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .info .btn{width:100%}
-.share{grid-column:span 2;background:var(--navy);color:#fff;padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;justify-content:space-between;align-items:start;gap:28px}
-.share h2{font-size:clamp(30px,3.6vw,52px);max-width:12em}
+.share{background:var(--navy);color:#fff;padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;justify-content:space-between;align-items:start;gap:28px}
+.share h2{font-size:clamp(28px,2.6vw,42px);max-width:12em}
 
 .stand{background:var(--navy);color:#fff;padding:clamp(48px,7vw,96px) var(--pad)}
 .stand .live i{background:#5B6787}.stand .live.ok i{background:var(--lime)}
@@ -123,11 +123,11 @@ dialog[open]{animation:pop .42s cubic-bezier(.3,1.55,.5,1)}
 #msg.err{background:#fff;box-shadow:0 0 0 3px var(--orange)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
-@media(max-width:1080px){.cols{grid-template-columns:minmax(0,1fr)}.feed ul{max-height:420px}.grid{grid-template-columns:1fr 1fr}.share{grid-column:auto}}
+@media(max-width:1080px){.cols{grid-template-columns:minmax(0,1fr)}.feed ul{max-height:420px}.grid{grid-template-columns:1fr 1fr}.share{grid-column:span 2}}
 @media(max-width:720px){
  .hero{grid-template-columns:1fr;min-height:0}.say{gap:26px}.hero .btn{width:100%}
  .lead{min-height:0;aspect-ratio:1/.86}.lead div{padding:12px 16px}.say{padding-top:20px;padding-bottom:22px}.say p{margin:14px 0 18px}main{padding-top:36px}.top{gap:10px;margin-bottom:18px}
- .grid{grid-template-columns:1fr;gap:16px}
+ .grid{grid-template-columns:1fr;gap:16px}.share{grid-column:auto}
  .cols ol li{grid-template-columns:48px 1fr auto;gap:4px 14px}.cols ol .th{width:48px;grid-row:span 2}
  .bar{grid-column:2/4;height:12px}
  .shots{grid-template-columns:1fr 1fr}.shots figure:last-child{grid-column:1/3}.shots figure:last-child img{aspect-ratio:1/1.1}
@@ -181,7 +181,7 @@ requestAnimationFrame(tick);setTimeout(end,6000);
     <img class="brand" src="img/logo.svg?v=2" width="669" height="713" alt="Pindiz">
     <div>
       <h1>Pick our 2027 jersey</h1>
-      <p>13 designs for HBL PSL 2027, each with a home and an away shirt. Choose up to 3, then submit your votes.</p>
+      <p>14 designs for HBL PSL 2027, each with a home and an away shirt. Choose up to 3, then submit your votes.</p>
       <a class="btn" href="#vote">Choose your jerseys</a>
     </div>
   </div>
@@ -230,8 +230,8 @@ requestAnimationFrame(tick);setTimeout(end,6000);
 
 <script src="config.js?v=2"></script>
 <script>
-const N=13, $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const pad=n=>String(n).padStart(2,"0"), name=n=>"Version "+pad(n), src=(n,k)=>`img/v${pad(n)}-${k}.webp`;
+const N=14, $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const pad=n=>String(n).padStart(2,"0"), name=n=>"Version "+pad(n), src=(n,k,z="")=>`img/v${pad(n)}-${k}${z}.webp`;
 const ls={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 const uuid=()=>{const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;const h=[...b].map(x=>x.toString(16).padStart(2,"0")).join("");return h.replace(/^(.{8})(.{4})(.{4})(.{4})/,"$1-$2-$3-$4-")};
 let me=ls.get("pindiz2-voter"); if(!me){me=uuid();ls.set("pindiz2-voter",me)}
@@ -242,9 +242,9 @@ const grid=$("#grid"), board=$("#board");
 for(let n=1;n<=N;n++){
   const lazy=n>3?'loading="lazy"':'';
   grid.insertAdjacentHTML("beforeend",`<article class="card" data-n="${n}">
-    <button class="pair" data-open="${n}" aria-label="View ${name(n)} larger"><img src="${src(n,"home")}" ${lazy} width="900" height="1020" alt="${name(n)} home shirt"><img src="${src(n,"away")}" ${lazy} width="900" height="1020" alt="${name(n)} away shirt"><span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 2h4v4M14 2 9 7M6 14H2v-4M2 14l5-5"/></svg></span></button>
+    <button class="pair" data-open="${n}" aria-label="View ${name(n)} larger"><img src="${src(n,"home","-m")}" ${lazy} decoding="async" width="540" height="612" alt="${name(n)} home shirt"><img src="${src(n,"away","-m")}" ${lazy} decoding="async" width="540" height="612" alt="${name(n)} away shirt"><span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 2h4v4M14 2 9 7M6 14H2v-4M2 14l5-5"/></svg></span></button>
     <div class="info"><div class="row"><h3>${name(n)}</h3><span class="num"></span></div><button class="btn" data-vote="${n}"></button></div></article>`);
-  board.insertAdjacentHTML("beforeend",`<li data-n="${n}"><img class="th" loading="lazy" src="${src(n,"home")}" alt=""><span class="g">${name(n)}</span><span class="num"></span><div class="bar"><b></b></div></li>`);
+  board.insertAdjacentHTML("beforeend",`<li data-n="${n}"><img class="th" loading="lazy" src="${src(n,"home","-s")}" alt=""><span class="g">${name(n)}</span><span class="num"></span><div class="bar"><b></b></div></li>`);
 }
 if(matchMedia("(min-width:721px)").matches) $$("#board li").forEach(li=>li.insertBefore(li.querySelector(".bar"),li.querySelector(".num")));
 grid.insertAdjacentHTML("beforeend",`<div class="share dark"><h2>Get your friends to vote</h2><button class="btn or" id="share">Share this vote</button></div>`);
@@ -258,7 +258,7 @@ function label(b,n){
   b.setAttribute("aria-label",`${b.textContent}, ${name(n)}`);
 }
 function tray(){
-  $(".slots").innerHTML=[0,1,2].map(i=>{const n=picks[i];return !n?`<div class="g" aria-hidden="true">${i+1}</div>`:done?`<div><img src="${src(n,"home")}" alt="${name(n)}"></div>`:`<button data-drop="${n}" aria-label="Remove ${name(n)}"><img src="${src(n,"home")}" alt=""></button>`}).join("");
+  $(".slots").innerHTML=[0,1,2].map(i=>{const n=picks[i];return !n?`<div class="g" aria-hidden="true">${i+1}</div>`:done?`<div><img src="${src(n,"home","-s")}" alt="${name(n)}"></div>`:`<button data-drop="${n}" aria-label="Remove ${name(n)}"><img src="${src(n,"home","-s")}" alt=""></button>`}).join("");
   $("#left").textContent=!ready?"Voting opens soon":done?"Votes submitted":`${picks.length} of ${MAX} chosen`;
   $("#sub").hidden=done||!picks.length;$("#see").hidden=!done&&picks.length>0;
 }
@@ -287,7 +287,7 @@ function take(r){votes=r.totals;latest=r.latest;people=r.people||0}
 const ago=t=>{const m=Math.floor((Date.now()-new Date(t))/6e4);return m<1?"Just now":m<60?m+" min ago":m<1440?Math.floor(m/60)+" hr ago":new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short"})};
 function feed(){const f=$("#feed");f.replaceChildren(...latest.map(v=>{const li=document.createElement("li"),d=document.createElement("div"),b=document.createElement("b"),s=document.createElement("span"),w=document.createElement("span");b.textContent=v.name;s.textContent=(v.picks.length>1?"Versions ":"Version ")+v.picks.map(pad).join(", ");w.textContent=ago(v.at);d.append(b,s);li.append(d,w);return li}));
   if(!latest.length){const li=document.createElement("li");li.textContent=ready?"No votes yet. Be the first.":"Names appear here once voting opens.";f.append(li)}}
-const thumb=n=>`<img src="${src(n,"home")}" alt="">`;
+const thumb=n=>`<img src="${src(n,"home","-s")}" alt="">`;
 const show=(id,title)=>{$("#dlg").close();const d=$(id);if(!d.open)d.showModal();$(title).focus({preventScroll:true})};
 function keep(){ls.set("pindiz2-draft",picks.join());draw()}
 function add(n){picks.push(n);keep();const l=MAX-picks.length;say(l?`${name(n)} chosen. You can choose ${l} more or submit`:"All 3 chosen. Submit when you're ready")}
@@ -297,7 +297,7 @@ function vote(n){ if(!ready||busy||done) return;
   pick=n;
   if(full()){$("#swP").textContent=`You have 3 votes. Which one should ${name(n)} replace?`;$("#swL").innerHTML=picks.map(x=>`<button data-out="${x}">${thumb(x)}<span class="g">${name(x)}</span><b>Replace</b></button>`).join("");show("#swap","#swT");return}
   if(who){add(n);return}
-  $("#askT").textContent=name(n);$("#askH").src=src(n,"home");$("#askA").src=src(n,"away");$("#askErr").textContent="";show("#ask","#askT");if(matchMedia("(pointer:fine)").matches)$("#who").focus();
+  $("#askT").textContent=name(n);$("#askH").src=src(n,"home","-m");$("#askA").src=src(n,"away","-m");$("#askErr").textContent="";show("#ask","#askT");if(matchMedia("(pointer:fine)").matches)$("#who").focus();
 }
 const readName=(i,e)=>{const v=$(i).value.trim().replace(/\s+/g," ");if([...v].length<2){$(e).textContent="Enter your name to vote.";$(i).focus();return ""}$(e).textContent="";return v};
 $("#askF").onsubmit=e=>{e.preventDefault();const v=readName("#who","#askErr");if(!v)return;who=v;ls.set("pindiz2-name",who);$("#ask").close();if(!has(pick)&&!full())add(pick)};

@@ -1,6 +1,6 @@
 # Pindiz jersey vote 2027
 
-Public vote on 13 home and away jerseys. The page is static and runs on GitHub Pages. Votes are stored in Supabase.
+Public vote on 14 home and away jerseys. The page is static and runs on GitHub Pages. Votes are stored in Supabase.
 
 - `index.html`: the page
 - `config.js`: Supabase project URL and publishable key
